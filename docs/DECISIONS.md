@@ -88,6 +88,11 @@ count · D17 Emails · D18 Several files, one archive · D19 Input from other ap
 - `scripts/package.sh` writes `build/dist/Lacre-<version>.dmg`: the app, an Applications shortcut
   and `packaging/Read Me First.txt` (`scripts/make-dmg.sh`). Release builds don't get the
   `get-task-allow` entitlement, so debuggers can't attach.
+- **Size.** The Rust core is in both the app and the Mail extension, for both Apple Silicon and
+  Intel. The Cargo release profile builds it with link-time optimisation in one codegen unit,
+  and Xcode strips the symbol tables of Release builds (`DEPLOYMENT_POSTPROCESSING`, as an
+  archive does; the dSYMs keep them). The disk image went from 26 to 21 MB. Panics still unwind:
+  UniFFI turns them into errors.
 - **Signing and notarising on GitHub.** The build job has no secrets and builds without a team.
   A separate `sign` job, the only one with the Developer ID certificate and the notary key
   (repository secrets), takes the built app and runs `scripts/sign-release.sh`: it writes the

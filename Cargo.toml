@@ -47,6 +47,12 @@ uniffi = { version = "=0.32.2", default-features = false }
 [workspace.lints.clippy]
 disallowed_methods = "deny"
 
+# Release: optimised across crates as one unit, for a smaller core (D3). Panics stay
+# unwinding: UniFFI turns them into errors instead of ending the app.
+[profile.release]
+lto = true
+codegen-units = 1
+
 # Crypto dependencies are painfully slow unoptimized (RSA keygen in tests).
 [profile.dev.package."*"]
 opt-level = 2
