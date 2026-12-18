@@ -1,0 +1,13 @@
+// Lacre's website on Cloudflare (Workers with static assets): `npx wrangler deploy` reads this
+// on every push to main. Only lacre.cc and www.lacre.cc; no workers.dev or preview addresses.
+{
+  "name": "lacre",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./website" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "lacre.cc", "custom_domain": true },
+    { "pattern": "www.lacre.cc", "custom_domain": true }
+  ]
+}
