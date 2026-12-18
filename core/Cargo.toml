@@ -1,0 +1,31 @@
+[package]
+name = "lacre-core"
+description = "Lacre's OpenPGP core: messages, keys, input detection and the YubiKey (OpenPGP card)."
+version = "2.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pgp.workspace = true
+openpgp-card.workspace = true
+openpgp-card-rpgp.workspace = true
+card-backend-pcsc.workspace = true
+pcsc.workspace = true
+secrecy.workspace = true
+zeroize.workspace = true
+log.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+rand.workspace = true
+hex.workspace = true
+sha1.workspace = true
+mail-parser.workspace = true
+tar.workspace = true
+bip39.workspace = true
+hkdf.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true

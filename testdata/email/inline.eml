@@ -1,0 +1,55 @@
+From: Lacre Test rsa <rsa@test.invalid>
+To: Lacre Test cv25519 <cv25519@test.invalid>
+Date: Tue, 10 Nov 2026 09:30:00 +0000
+Subject: Inline test
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="alt"
+
+--alt
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+-----BEGIN PGP MESSAGE-----
+
+hF4Dudl0rNcHPzwSAQdAiZw4F8fyI+u+HIb7/ZRzR66KZhtS7xHuokfENc5O0nww
+yhxwXPfRdVcfVfgl927brQsPww+vKldgrLl8FEf4Xy+vgrMlgwNzNE1iijVrIjoc
+1OkBCQIQv7OXXmdSD5I2EM7giitsghKWm2heKZ/IWLZbCirahlhHS7JhE+k1iAXK
+ATvXLhaQdvkOXYkvjxhqH/n/u5z2f+yRzPJciMMqf3vnvDBxCnxrWkOFF4iRZnrj
+oXxXUCSYp/sxp8RaSkh/FfEMFh17CwobqrWgqilrdLSob0Tb5rCQ5GNBz+k7WnOr
+Qt7S522slyhFFZjXhtK9xoXVExi6L4SldBS9zw7OzWLfP19BKw/RVXzCMjXPnHdC
+JfNSMnVvrmIWLYqZ+Koc3xQ0vjVicmHR/RxyaW89LIBcmEHolXxwyeATF3X1pqfu
+jHgAoD2/khnChwOy7fPzZQgxNYWmcl61C56+ChymkeaZmlHl6/dZXYKEwf7MCMO7
+IO55zjOe0CUvYtbT9hk1T/Sa0IPzpYZK69ZoD/WPFTWhg7XfRiov1SmrHo4fcGsF
+z+gG/X9pAOnOFGmEFIfc2HWPd/TppBh5nVZxCgjo8tLdP9YWBN+ywpkwSHVtOI69
+FAFJQ/5tFW06i8LVXRNwuS9+FtMxA2HbliIdQwFlxDCms2ppK6FyiQ0YuWRxAJDJ
+5cCfzqaSmujhxjhx94brOHCNZIYJ6BV/UbusF7AQo5I0wT8CzFRaRggDyGD8ruOq
++4Z9YFW8KUK3y++Ed1HYA4KcncvdFjYxVY5j/Lr8br1rgk/pCzZgpgpv3uaxuzE1
+DGXLGT5qUHtt4ViVF2htaMkMJ8XFa0ILdhoytvLcUBCa+SjXAxsUf4EoedSzjvqz
+Pb4WZQIq9YacdfSMxHnCWWR7
+=3Ddxuy
+-----END PGP MESSAGE-----
+
+--alt
+Content-Type: text/html; charset="UTF-8"
+
+<div><pre>-----BEGIN PGP MESSAGE-----
+
+hF4Dudl0rNcHPzwSAQdAiZw4F8fyI+u+HIb7/ZRzR66KZhtS7xHuokfENc5O0nww
+yhxwXPfRdVcfVfgl927brQsPww+vKldgrLl8FEf4Xy+vgrMlgwNzNE1iijVrIjoc
+1OkBCQIQv7OXXmdSD5I2EM7giitsghKWm2heKZ/IWLZbCirahlhHS7JhE+k1iAXK
+ATvXLhaQdvkOXYkvjxhqH/n/u5z2f+yRzPJciMMqf3vnvDBxCnxrWkOFF4iRZnrj
+oXxXUCSYp/sxp8RaSkh/FfEMFh17CwobqrWgqilrdLSob0Tb5rCQ5GNBz+k7WnOr
+Qt7S522slyhFFZjXhtK9xoXVExi6L4SldBS9zw7OzWLfP19BKw/RVXzCMjXPnHdC
+JfNSMnVvrmIWLYqZ+Koc3xQ0vjVicmHR/RxyaW89LIBcmEHolXxwyeATF3X1pqfu
+jHgAoD2/khnChwOy7fPzZQgxNYWmcl61C56+ChymkeaZmlHl6/dZXYKEwf7MCMO7
+IO55zjOe0CUvYtbT9hk1T/Sa0IPzpYZK69ZoD/WPFTWhg7XfRiov1SmrHo4fcGsF
+z+gG/X9pAOnOFGmEFIfc2HWPd/TppBh5nVZxCgjo8tLdP9YWBN+ywpkwSHVtOI69
+FAFJQ/5tFW06i8LVXRNwuS9+FtMxA2HbliIdQwFlxDCms2ppK6FyiQ0YuWRxAJDJ
+5cCfzqaSmujhxjhx94brOHCNZIYJ6BV/UbusF7AQo5I0wT8CzFRaRggDyGD8ruOq
++4Z9YFW8KUK3y++Ed1HYA4KcncvdFjYxVY5j/Lr8br1rgk/pCzZgpgpv3uaxuzE1
+DGXLGT5qUHtt4ViVF2htaMkMJ8XFa0ILdhoytvLcUBCa+SjXAxsUf4EoedSzjvqz
+Pb4WZQIq9YacdfSMxHnCWWR7
+=dxuy
+-----END PGP MESSAGE-----
+</pre></div>
+--alt--

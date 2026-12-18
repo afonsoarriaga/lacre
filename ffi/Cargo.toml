@@ -1,0 +1,27 @@
+[package]
+name = "lacre-ffi"
+description = "UniFFI bindings exposing lacre-core to Swift."
+version = "2.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "lacre_ffi"
+# staticlib: linked into the app via the XCFramework.
+# cdylib: only used by uniffi-bindgen-swift to read the interface metadata.
+crate-type = ["lib", "staticlib", "cdylib"]
+
+[dependencies]
+lacre-core = { path = "../core" }
+uniffi.workspace = true
+thiserror.workspace = true
+secrecy.workspace = true
+zeroize.workspace = true
+hex.workspace = true
+pgp.workspace = true
+
+
+[lints]
+workspace = true

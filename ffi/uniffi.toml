@@ -1,0 +1,5 @@
+[bindings.swift]
+# Swift side: `import LacreCore` (SwiftPM target in apple/LacreKit).
+module_name = "LacreCore"
+ffi_module_name = "LacreCoreFFI"
+generate_immutable_records = true

@@ -1,0 +1,51 @@
+From: Lacre Test rsa <rsa@test.invalid>
+To: Lacre Test cv25519 <cv25519@test.invalid>
+Date: Tue, 10 Nov 2026 09:30:00 +0000
+Subject: ...
+Message-ID: <27321@test.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/encrypted; protocol="application/pgp-encrypted"; boundary="outer"
+
+This is an OpenPGP/MIME encrypted message (RFC 4880 and 3156)
+--outer
+Content-Type: application/pgp-encrypted
+Content-Description: PGP/MIME version identification
+
+Version: 1
+
+--outer
+Content-Type: application/octet-stream; name="encrypted.asc"
+Content-Description: OpenPGP encrypted message
+Content-Disposition: inline; filename="encrypted.asc"
+
+-----BEGIN PGP MESSAGE-----
+
+hF4Dudl0rNcHPzwSAQdABRukJRrEaBV6uVfHv53PGBKZ8H9+J63TOldCtVab1gcw
+XdTdraDmqouSaiKLfW6726wCUMMQM1Taf5CjMazmC+fz4Mg3j0fTGjmJZMn1QwPP
+1OoBCQIQJhvMDlL4FkZq4sweJOQqLeQ9tUUzx87YElWIMMywQJd6ha1ndbVKY3ph
+VuBTp4+0/G9JA5uS+60M6rOZH/m9/bHS4vvN0fYZMNx3mpHZGTTV7nWS66qdGnOT
+rH87EkbFNqpXiXiGIz01mZeYFY/LxOZOoQ//tmyKjKL3Uh8cFR+9p0PXwId0Mb/C
+sCQpe6joyR6CSsVgVm4B6i8ksW/uOV+VLRZSYEZF4J8ey06j+NCjkZSMKoKa0Cjg
+IMV4U7+ve1LDCEMyM9itUPD+Z+W0PWAPHThY2OHcepo8H6Rcp168Vh4ST4aPIlQQ
+Dsq0e4onNTUqGaKKLWUSuRidC+586VIe8F3G7kxyApjfEJhkBg4I34SkGvkg2Idi
+2s5yHT9XDB5If1JcY8v+Ar1kFRMMajMtKjRJR38q0VcoC6UrDBHUSFFXt2PY6V5N
+Eh/ofow4LCgIE6LVIVNUYnI2f4LtUcJ5lPg/Dn2w+pGebn4xHjfncr9vPMU4i8KI
+0pTnAQwrX1uJnr0+kInG2Oz2sI/Y+jegVehvQZgKSlu3jDv1cNADDTBoOPZGSUgh
+OR1+vFgJFrr/WuUsqHag9K5JzI8CJ7woDVMDDQtYuPTM7182uivMa812U/FC4mOC
+vMEOpZZPc93ry+fxqLiadACMXusV+B+yvAswy9H6EObNHVuQTk/vt/LQq3Ecsw0K
+Yb2QfJEEmztK6mCsnvIBujk+q2/OqSvoDQJLJwpv9AmkGs4nDsbGMlOT8QIvknLq
+n1tHKKJO6DNL31YapM7iLuyaO1gYZKVFRynDT3c58m3m7bDTp2e9f1xhx0xIDwMP
+05pGmxRn8FfTm0CRkAd0y8CM+AFIw8VuwgSJBbf1/ZV+MCAL46899EVOScvqMyuT
+d6UW9DQ8mA45FhlOVB34JkleEBaANb3ytz3l7wEM53eEZCqL9O2gFOrBRT1AO7do
+/HmfwpPfcxlCQlsgjpIUWLllQ7/B79Jdo/VnM83fgU4Eqyo4r6lUAh4hvWBOagLP
+9c3xk1/koaQUkGR7lfOlVqDGpRFKTlxnIwGnl0PK1w2SArshvMbl0x1OayhctiUm
+nD0iIChqKdkTj6tuoE6DS0KO1ATZS8RDmB09kgNtfRKddTHUmYuGBBr9EAVMbqaV
+gPDLkHTvwgeLpBdgeauqZpZb03AtO6OAM66NnKnAUVuaKYzl+uNbVmA15QynRstc
+4LO6Nh6AFboV9OXOnjm0VfRYTTandZ3qczu5dwPMt8jOc6VGNhHAvPjA3AHpEAyi
+6ZUwz+OGSJcZbSsRuvVrOMCZRZ32L4NjJ0gsaKVrU6wBOYJD7T2VOHy411pXGDpu
++3XVCJJwiq1wqlqlvbAnhCAkLjoKAHMEgczo7VPXcadcsoe7l3tqbiP9FYjZZ9Sk
+vRGX2jlknvCQPm0I7hLuRJo=
+=dpqu
+-----END PGP MESSAGE-----
+
+--outer--

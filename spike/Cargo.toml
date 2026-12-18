@@ -1,0 +1,20 @@
+[package]
+name = "lacre-spike"
+description = "Development tool: rPGP + openpgp-card against a real OpenPGP card. Never shipped."
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+lacre-core = { path = "../core" }
+secrecy.workspace = true
+zeroize.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+rpassword.workspace = true
+hex.workspace = true
+
+[lints]
+workspace = true

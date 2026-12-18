@@ -1,0 +1,45 @@
+From: Lacre Test rsa <rsa@test.invalid>
+To: Lacre Test cv25519 <cv25519@test.invalid>
+Date: Tue, 10 Nov 2026 09:30:00 +0000
+Subject: Minutes
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha256; protocol="application/pgp-signature"; boundary="sig-outer"
+
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--sig-outer
+Content-Type: multipart/mixed; boundary="signed-mixed"
+
+--signed-mixed
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+The minutes are attached. Please check the numbers.
+
+--signed-mixed
+Content-Type: application/octet-stream; name="minutes.bin"
+Content-Disposition: attachment; filename="minutes.bin"
+Content-Transfer-Encoding: base64
+
+AAECAwQFBgcICQ==
+--signed-mixed--
+--sig-outer
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQHPBAEBCAA5FiEErgShrRnCprMrjBRcEj8s98ye6/sFAmr1rBAbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMCwzAAoJEBI/LPfMnuv7QLUL/jKhWYhjZm3FkLokctNs
+NrNtQ9X5JR8/wYy/WpvK/d2H3Z7bH/sbo4yi0Ovigtd98Xr6wRRUVtgy6tN/I0UB
+4f+irxRlM7P/NgD097s7CYqZeFS4twqyW2fvNGbx/NdeKFvfhvq55w8R4HB2fcAS
+4vMaAwP7ikgE8tnwQYn+kWhdcnOIft09+ghEGVq821COkIPwd6GpTsRQC0YZVXjj
+fKqcVZU4PG61Cthu6u6mAEuLiz+0VIe4g/4iStnRKmlSetjQxXKpWR7vN/DZrsvR
+QZQkcncofJq/gLCGvJaqHZslAuHzb4Z1AwmvPzzEQjAmIV3WOmaCNJxqAWn5FWQc
+6cmrstDA3Ys8VQ/ExdSbpXUmg7fYPW1+6+l+tT9mn58yaflWL6Ui/1BeEdKzM3Zg
+X5oSnLCPduDE9BdKo4hfAxiaHF4WL63n7hm81v5vGm4KBVHAXsyWAv3NTBQncw50
+jp5UMAhgTaDcHpan9HHGh1J6jtq0S0oAZob0/WiZFjE0+w==
+=YenR
+-----END PGP SIGNATURE-----
+
+--sig-outer--

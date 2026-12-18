@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Only what Lacre needs. See docs/DECISIONS.md. -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- The YubiKey's OpenPGP application over PC/SC (CryptoTokenKit). -->
+	<key>com.apple.security.smartcard</key>
+	<true/>
+	<!-- Key lookup: keys.openpgp.org, WKD, the YubiKey's key URL. -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<!-- Files the user drops, opens or saves. -->
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+</dict>
+</plist>

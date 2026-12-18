@@ -1,0 +1,464 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		CDB2C3BDAB5CA3CF87257724 /* LacreCore in Frameworks */ = {isa = PBXBuildFile; productRef = EA2A59E412EE8F3631402FC0 /* LacreCore */; };
+		037B20CFC52BBF87BE5B4E42 /* LacreCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7CB99808245C095F0998BCB4 /* LacreCore */; };
+		64E3E1D6B72AB7BD085EEF5E /* LacreMail.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F8A72A38173245433576A2B6 /* LacreMail.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CF4C7CB411958B1AC00C5A0A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 54B45C10597092DE532A403B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3BE9BAC38C9F9286A8835965;
+			remoteInfo = LacreMail;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		667E282CCC5F6B9A1E9D4348 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				64E3E1D6B72AB7BD085EEF5E /* LacreMail.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		289C3B4C3917439B38F26C77 /* Lacre.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Lacre.entitlements; sourceTree = "<group>"; };
+		62D020A5B847806ABDC8DEFB /* Lacre.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lacre.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0EF017E8955AB7BD4A292BF5 /* LacreMail.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LacreMail.entitlements; sourceTree = "<group>"; };
+		02A7EEDDF6C6829933E5CA68 /* LacreMail-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "LacreMail-Info.plist"; sourceTree = "<group>"; };
+		F8A72A38173245433576A2B6 /* LacreMail.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LacreMail.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		C6CF4AE0F49116A63F1C68C7 /* Lacre */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Lacre;
+			sourceTree = "<group>";
+		};
+		2399D52335807202CBA50C35 /* LacreMail */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LacreMail;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3D17D22ECFABC6913973FD3E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CDB2C3BDAB5CA3CF87257724 /* LacreCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5CD18C693642E3E048DDBD12 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				037B20CFC52BBF87BE5B4E42 /* LacreCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3DBEDB37EF69285DE5D21C88 = {
+			isa = PBXGroup;
+			children = (
+				C6CF4AE0F49116A63F1C68C7 /* Lacre */,
+				289C3B4C3917439B38F26C77 /* Lacre.entitlements */,
+				2399D52335807202CBA50C35 /* LacreMail */,
+				0EF017E8955AB7BD4A292BF5 /* LacreMail.entitlements */,
+				02A7EEDDF6C6829933E5CA68 /* LacreMail-Info.plist */,
+				0FBFF0B0794C991276B0A853 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		0FBFF0B0794C991276B0A853 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				62D020A5B847806ABDC8DEFB /* Lacre.app */,
+				F8A72A38173245433576A2B6 /* LacreMail.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BF179517EBDD5E90437CB581 /* Lacre */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BF197A5A39607D67CA840F60 /* Build configuration list for PBXNativeTarget "Lacre" */;
+			buildPhases = (
+				11E53BACDA86694F39462067 /* Sources */,
+				3D17D22ECFABC6913973FD3E /* Frameworks */,
+				7661C0C16577BA64B6327ECD /* Resources */,
+				667E282CCC5F6B9A1E9D4348 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A37C924C31DE62F6C4A1CA70 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C6CF4AE0F49116A63F1C68C7 /* Lacre */,
+			);
+			name = Lacre;
+			packageProductDependencies = (
+				EA2A59E412EE8F3631402FC0 /* LacreCore */,
+			);
+			productName = Lacre;
+			productReference = 62D020A5B847806ABDC8DEFB /* Lacre.app */;
+			productType = "com.apple.product-type.application";
+		};
+		3BE9BAC38C9F9286A8835965 /* LacreMail */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B2C6E2AC7CA748CDBE68509D /* Build configuration list for PBXNativeTarget "LacreMail" */;
+			buildPhases = (
+				7A8DB5A3D025336733A0FFD5 /* Sources */,
+				5CD18C693642E3E048DDBD12 /* Frameworks */,
+				C3813D71B05A56A690B0F4A5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				2399D52335807202CBA50C35 /* LacreMail */,
+			);
+			name = LacreMail;
+			packageProductDependencies = (
+				7CB99808245C095F0998BCB4 /* LacreCore */,
+			);
+			productName = LacreMail;
+			productReference = F8A72A38173245433576A2B6 /* LacreMail.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		54B45C10597092DE532A403B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					BF179517EBDD5E90437CB581 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					3BE9BAC38C9F9286A8835965 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+				};
+			};
+			buildConfigurationList = 2BFC57F2F78A994B77ABAB74 /* Build configuration list for PBXProject "Lacre" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 3DBEDB37EF69285DE5D21C88;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4935914AA5A545678CF18819 /* XCLocalSwiftPackageReference "LacreKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 0FBFF0B0794C991276B0A853 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BF179517EBDD5E90437CB581 /* Lacre */,
+				3BE9BAC38C9F9286A8835965 /* LacreMail */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7661C0C16577BA64B6327ECD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C3813D71B05A56A690B0F4A5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		11E53BACDA86694F39462067 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7A8DB5A3D025336733A0FFD5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A37C924C31DE62F6C4A1CA70 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3BE9BAC38C9F9286A8835965 /* LacreMail */;
+			targetProxy = CF4C7CB411958B1AC00C5A0A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		F2D3F154EC79D2799622F760 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = macosx;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		8A0F9D2D8EB0D1D88A6E3E7E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = macosx;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		A2333A4EB91C7239381404CD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Lacre$(LACRE_ENTITLEMENTS).entitlements";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 20;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Lacre-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Lacre;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Afonso Arriaga";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = "2.0";
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.afonsoarriaga.Lacre;
+				PRODUCT_NAME = Lacre;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A741D638877C0D08762B3AB7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Lacre$(LACRE_ENTITLEMENTS).entitlements";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 20;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Lacre-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Lacre;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Afonso Arriaga";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = "2.0";
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.afonsoarriaga.Lacre;
+				PRODUCT_NAME = Lacre;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		E8C3A4CC40FB39F6F76AEA98 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "LacreMail$(LACRE_ENTITLEMENTS).entitlements";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 20;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "LacreMail-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Lacre;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Afonso Arriaga";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = "2.0";
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.afonsoarriaga.Lacre.Mail;
+				PRODUCT_NAME = LacreMail;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		5EBB27EB32A9B76DAE9BE454 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "LacreMail$(LACRE_ENTITLEMENTS).entitlements";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 20;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "LacreMail-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Lacre;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Afonso Arriaga";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = "2.0";
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.afonsoarriaga.Lacre.Mail;
+				PRODUCT_NAME = LacreMail;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2BFC57F2F78A994B77ABAB74 /* Build configuration list for PBXProject "Lacre" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F2D3F154EC79D2799622F760 /* Debug */,
+				8A0F9D2D8EB0D1D88A6E3E7E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BF197A5A39607D67CA840F60 /* Build configuration list for PBXNativeTarget "Lacre" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A2333A4EB91C7239381404CD /* Debug */,
+				A741D638877C0D08762B3AB7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B2C6E2AC7CA748CDBE68509D /* Build configuration list for PBXNativeTarget "LacreMail" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E8C3A4CC40FB39F6F76AEA98 /* Debug */,
+				5EBB27EB32A9B76DAE9BE454 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		4935914AA5A545678CF18819 /* XCLocalSwiftPackageReference "LacreKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = LacreKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		EA2A59E412EE8F3631402FC0 /* LacreCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LacreCore;
+		};
+		7CB99808245C095F0998BCB4 /* LacreCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LacreCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 54B45C10597092DE532A403B /* Project object */;
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- LacreMail.entitlements plus the app group (see Lacre-Shared.entitlements). -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- Shared with the app (D27). -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>$(TeamIdentifierPrefix)io.github.afonsoarriaga.Lacre</string>
+	</array>
+</dict>
+</plist>

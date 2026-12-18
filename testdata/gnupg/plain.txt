@@ -1,0 +1,2 @@
+Olá Ana!
+This is a test message from GnuPG.

@@ -1,0 +1,34 @@
+From: Lacre Test rsa <rsa@test.invalid>
+To: Lacre Test cv25519 <cv25519@test.invalid>
+Date: Tue, 10 Nov 2026 09:30:00 +0000
+Subject: Status report
+Message-ID: <14117@test.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/encrypted; protocol="application/pgp-encrypted"; boundary="outer"
+
+This is an OpenPGP/MIME encrypted message (RFC 4880 and 3156)
+--outer
+Content-Type: application/pgp-encrypted
+Content-Description: PGP/MIME version identification
+
+Version: 1
+
+--outer
+Content-Type: application/octet-stream; name="encrypted.asc"
+Content-Description: OpenPGP encrypted message
+Content-Disposition: inline; filename="encrypted.asc"
+Content-Transfer-Encoding: base64
+
+LS0tLS1CRUdJTiBQR1AgTUVTU0FHRS0tLS0tCgpoRjREdWRsMHJOY0hQendTQVFkQWpVWlg3V3pz
+WkJZTVFJb28xLy82L2kvMnZ3R2RSNk4yZ1J5OTl0ZGRxUXN3CmdydmFHUnNxK2NLc3NkNGxDUHlP
+SDlrc3JrWU9JWVl0ZFg3c3dYUS8rWXFkc0dqckF3QjhDR25ucFplVkxEZ0EKMU1CbEFRa0NFS2tL
+MTZzQURuRWNPcjZ4ZTRwQ0l2L05EMWQ1UnZ1SjFoN2FkM3dmNkExLzhmS2RnQjlVMUQ3dApnb0t0
+QktBWW5BamRpcXgyRmxMVHcxRmdpcFhVWDJGRDRPYlRtelZXRmRvcFVGNFA4K0FtTUN3YWd4YjY3
+alRoCkpjbEdGNUtTYjUybjZYWFF6dU0yWFc3UU5MS2VObXpUTGYzcGkzNzVJNzR5OGdMQnFQRjNw
+U04rNng0ME1XRk8Kdm02cjhob2ZVNmluUTVNWnpDRE1rSC9ZMHIxT0FlZ3NZYWhyUHpjblplSjBP
+U2s1N0ZHUms5N3V6U3pqZUVhegp1cEVES2FKUWhXSW1sS0JpN0hwclArSmkyT2pQNjdTaUp6R0NT
+S29CNDlqd21BODZsUHdEOTNTMVhYazh1aWUyCnltNy9NdGJzMFVNTlBpakNSUG5hNWttWnlmZ0Q1
+ZTV2YkxYZVRkZzJ4cXFyYXVPVFo5UldjV2EzN1dBTjg4Z3EKcGpkOEN2UUN3N2M9Cj1ENlp2Ci0t
+LS0tRU5EIFBHUCBNRVNTQUdFLS0tLS0K
+
+--outer--

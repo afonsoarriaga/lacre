@@ -1,0 +1,28 @@
+Lacre: OpenPGP for your Mac. Works with YubiKey and Apple Mail.
+===============================================================
+
+Install
+  Drag Lacre into the Applications folder, then open it from there.
+  Lacre needs macOS 26 (Tahoe) or later.
+
+Start
+  - No YubiKey: click Create My Key. Lacre makes your key and locks it to this Mac.
+    Save the 24-word recovery phrase in your password manager: it's the only way back to
+    your key.
+  - A YubiKey with OpenPGP keys: plug it in. Lacre finds your public key.
+  - An empty YubiKey 5: plug it in and click Create My Key. Lacre puts your key on it.
+
+Use it
+  - Read: drop or paste an encrypted message (Cmd-V). Lacre decrypts it and tells you who
+    signed it.
+  - Compose: choose who it's for, write, add files if you like, then Sign & Encrypt. Paste
+    the result into your email or chat, or attach the saved file.
+  - Apple Mail: in Mail, choose Settings > Extensions and tick Lacre. Click Decrypt in an
+    encrypted email to read it in Mail. To send, turn on the lock (encrypt) and the seal
+    (sign) when you write: Lacre asks for your PIN or Touch ID when you click Send.
+
+Careful with the PIN: a YubiKey locks after 3 wrong tries. Lacre shows how many tries are
+left when it's fewer than 3, and never tries a PIN on its own.
+
+Lacre hasn't been independently audited. Its source code, and how to report problems:
+https://github.com/afonsoarriaga/lacre

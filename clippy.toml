@@ -1,0 +1,98 @@
+# SAFETY: Lacre talks to the user's real YubiKey. Every method listed here is
+# admin-only, destructive, changes card state, bypasses KDF PIN hashing, or is known
+# to burn PIN attempts on YubiKey 5. Lacre code must never call them.
+# `disallowed_methods` is "deny" in [workspace.lints], so any use fails clippy.
+#
+# Card-changing calls Lacre may make, each behind explicit user confirmation:
+# - `Card::change_user_pin` (not listed here; core::card::pin).
+# - The experimental YubiKey setup, Admin PIN change and erase (D8, D8), and unlocking the
+#   PIN with the Admin PIN or erasing your own YubiKey to put your key back (D9): only in
+#   core/src/card/provision.rs, which allows the methods it needs at each call site.
+#   `factory_reset` is never used: it sends wrong PINs on purpose.
+#   A test in that file fails if any other source file allows them, if any file allows a
+#   lint group that contains this lint (clippy::all, clippy::style), or if the number of
+#   allowed call sites changes.
+# The list covers every method of Card<Transaction>, Card<User>, Card<Sign> and Card<Admin>
+# that changes the card or sends a PIN, so Card<Admin> methods are banned even though only
+# as_admin_card leads to them.
+#
+# Note: dependencies (e.g. openpgp-card-rpgp's CardSlot) may call low-level methods
+# internally; this list only constrains *our* code.
+disallowed-methods = [
+    { path = "openpgp_card::Card::card", reason = "exposes the raw low-level card API; use the high-level Card<Transaction> methods" },
+    { path = "openpgp_card::Card::factory_reset", reason = "destructive: never reset the user's card" },
+    { path = "openpgp_card::Card::as_admin_card", reason = "admin operations are forbidden" },
+    { path = "openpgp_card::Card::verify_admin_pin", reason = "admin operations are forbidden" },
+    { path = "openpgp_card::Card::verify_admin_pinpad", reason = "admin operations are forbidden" },
+    { path = "openpgp_card::Card::change_admin_pin", reason = "admin operations are forbidden" },
+    { path = "openpgp_card::Card::change_admin_pin_pinpad", reason = "admin operations are forbidden" },
+    { path = "openpgp_card::Card::reset_user_pin", reason = "uses the reset code: forbidden" },
+    { path = "openpgp_card::Card::check_user_verified", reason = "may burn a PIN attempt on YubiKey 5" },
+    { path = "openpgp_card::Card::check_admin_verified", reason = "may burn a PIN attempt" },
+    { path = "openpgp_card::Card::generate_attestation", reason = "card-side key operation: forbidden" },
+    { path = "openpgp_card::Card::set_identity", reason = "changes card state: forbidden" },
+    { path = "openpgp_card::Card::as_user_card", reason = "sends the PIN without Lacre's retry-counter check; use core::card::pin" },
+    { path = "openpgp_card::Card::as_signing_card", reason = "sends the PIN without Lacre's retry-counter check; use core::card::pin" },
+    { path = "openpgp_card::Card::verify_user_pinpad", reason = "PIN entry outside Lacre's single-attempt prompt" },
+    { path = "openpgp_card::Card::verify_user_signing_pinpad", reason = "PIN entry outside Lacre's single-attempt prompt" },
+    { path = "openpgp_card::Card::change_user_pin_pinpad", reason = "PIN entry outside Lacre's single-attempt prompt" },
+    { path = "openpgp_card::Card::manage_security_environment", reason = "changes card state: forbidden" },
+    { path = "openpgp_card::Card::set_cardholder_name", reason = "admin operation: forbidden" },
+    { path = "openpgp_card::Card::set_lang", reason = "admin operation: forbidden" },
+    { path = "openpgp_card::Card::set_sex", reason = "admin operation: forbidden" },
+    { path = "openpgp_card::Card::set_private_use_do", reason = "changes card state: forbidden" },
+    { path = "openpgp_card::Card::set_login_data", reason = "admin operation: forbidden" },
+    { path = "openpgp_card::Card::set_url", reason = "admin operation: forbidden" },
+    { path = "openpgp_card::Card::set_pw_status_bytes", reason = "admin operation: forbidden" },
+    { path = "openpgp_card::Card::set_user_pin_signing_validity", reason = "admin operation: forbidden" },
+    { path = "openpgp_card::Card::set_touch_policy", reason = "admin operation: forbidden" },
+    { path = "openpgp_card::Card::set_resetting_code", reason = "admin operation: forbidden" },
+    { path = "openpgp_card::Card::set_pso_enc_dec_key", reason = "admin operation: forbidden" },
+    { path = "openpgp_card::Card::import_key", reason = "admin operation: forbidden" },
+    { path = "openpgp_card::Card::set_algorithm", reason = "admin operation: forbidden" },
+    { path = "openpgp_card::Card::set_algorithm_attributes", reason = "admin operation: forbidden" },
+    { path = "openpgp_card::Card::generate_key", reason = "admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::manage_security_environment", reason = "low-level card mutation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::activate_file", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::change_pw1", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::change_pw1_pinpad", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::change_pw3", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::change_pw3_pinpad", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::check_pw1_sign", reason = "may burn a PIN attempt on YubiKey 5" },
+    { path = "openpgp_card::ocard::Transaction::check_pw1_user", reason = "may burn a PIN attempt on YubiKey 5" },
+    { path = "openpgp_card::ocard::Transaction::check_pw3", reason = "may burn a PIN attempt on YubiKey 5" },
+    { path = "openpgp_card::ocard::Transaction::factory_reset", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::generate_attestation", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::generate_key", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::key_import", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::reset_retry_counter_pw1", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_algorithm_attributes", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_ca_fingerprint_1", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_ca_fingerprint_2", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_ca_fingerprint_3", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_cardholder_certificate", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_creation_time", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_fingerprint", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_identity", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_kdf_do", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_lang", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_login", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_name", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_private_use_do", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_pso_enc_dec_key", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_pw_status_bytes", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_resetting_code", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_sex", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_uif_attestation", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_uif_pso_aut", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_uif_pso_cds", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_uif_pso_dec", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::set_url", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::terminate_df", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::verify_pw1_sign", reason = "skips KDF PIN hashing: use the high-level Card::verify_user_pin / verify_user_signing_pin" },
+    { path = "openpgp_card::ocard::Transaction::verify_pw1_sign_pinpad", reason = "skips KDF PIN hashing: use the high-level Card::verify_user_pin / verify_user_signing_pin" },
+    { path = "openpgp_card::ocard::Transaction::verify_pw1_user", reason = "skips KDF PIN hashing: use the high-level Card::verify_user_pin / verify_user_signing_pin" },
+    { path = "openpgp_card::ocard::Transaction::verify_pw1_user_pinpad", reason = "skips KDF PIN hashing: use the high-level Card::verify_user_pin / verify_user_signing_pin" },
+    { path = "openpgp_card::ocard::Transaction::verify_pw3", reason = "low-level card mutation or admin operation: forbidden" },
+    { path = "openpgp_card::ocard::Transaction::verify_pw3_pinpad", reason = "low-level card mutation or admin operation: forbidden" },
+]

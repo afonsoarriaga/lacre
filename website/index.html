@@ -1,0 +1,285 @@
+<!doctype html>
+<!--
+  Lacre's website, served at https://lacre.cc by Cloudflare Pages from this folder.
+  One file, no external fonts, scripts or trackers. Screenshots: scripts/site-screenshots.sh.
+  For a new version, change the version number and the download link (search for "2.0").
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lacre: OpenPGP for your Mac. Works with YubiKey and Apple Mail.</title>
+<meta name="description" content="A free, native Mac app that keeps OpenPGP simple: messages, files and emails. Works with your YubiKey and Apple Mail, or a key locked to your Mac.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151413" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://lacre.cc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lacre">
+<meta property="og:description" content="OpenPGP for your Mac, with your YubiKey and Apple Mail.">
+<meta property="og:image" content="https://lacre.cc/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://lacre.cc/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<style>
+  :root {
+    --bg: #f7f3ec;
+    --ink: #1c1a17;
+    --soft: #6b635b;
+    --faint: #9a9189;
+    --line: #e6ddd0;
+    --card: #fffdf9;
+    --wax: #a3242e;
+    --wax-ink: #ffffff;
+    --wax-soft: #f4e4e2;
+    --ok: #1e7a3c;
+    --ok-soft: #e5f3e8;
+    --shadow: 0 1px 2px rgb(60 40 20 / 6%), 0 10px 28px -8px rgb(60 40 20 / 16%), 0 30px 60px -24px rgb(60 40 20 / 20%);
+    --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+    --sans: system-ui, -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1816;
+      --ink: #f2ede6;
+      --soft: #a8a097;
+      --faint: #7d756d;
+      --line: #2e2a27;
+      --card: #24211f;
+      --wax: #d9535c;
+      --wax-ink: #1a0d0e;
+      --wax-soft: #2e1b1c;
+      --ok: #62d08a;
+      --ok-soft: #17291d;
+      --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 10px 28px -8px rgb(0 0 0 / 50%), 0 30px 60px -24px rgb(0 0 0 / 60%);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--wax); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  main.wrap { max-width: 1148px; }
+
+  /* Hero: the words beside the screens on wide windows, so both fit on a 13-inch laptop. */
+  .hero {
+    max-width: 1240px; margin: 0 auto; padding: 44px 32px 0;
+    display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 48px; align-items: center;
+  }
+  header { text-align: left; }
+  header img.icon { width: 80px; height: 80px; display: block; margin: 0 0 14px; filter: drop-shadow(0 6px 14px rgb(60 30 10 / 18%)); }
+  h1 { font: 700 52px/1 var(--serif); letter-spacing: -0.02em; margin: 0 0 12px; }
+  .lead { font: 400 23px/1.35 var(--serif); margin: 0 0 12px; }
+  .intro { color: var(--soft); margin: 0 0 22px; font-size: 16px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .button {
+    display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 999px;
+    background: var(--wax); color: var(--wax-ink); font-weight: 600; text-decoration: none;
+    box-shadow: 0 1px 1px rgb(0 0 0 / 8%), 0 6px 16px -6px color-mix(in srgb, var(--wax) 70%, transparent);
+    transition: transform .15s ease;
+  }
+  .button:hover { transform: translateY(-1px); }
+  .button.quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  .button svg { width: 18px; height: 18px; }
+  .meta { color: var(--faint); font-size: 14px; margin: 12px 0 0; }
+
+  /* Screens: never taller than the window. */
+  .demo { min-width: 0; }
+  .window {
+    position: relative; aspect-ratio: 1600 / 1160; margin: 0 auto;
+    width: min(100%, 860px, calc((100vh - 170px) * 1600 / 1160));
+    border-radius: 12px; overflow: hidden; background: var(--card); box-shadow: var(--shadow); outline: 1px solid var(--line);
+  }
+  .window picture { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; }
+  .window picture.on { opacity: 1; }
+  .window img { width: 100%; height: 100%; display: block; }
+  .tabs { display: flex; justify-content: center; gap: 4px; margin: 20px auto 0; padding: 4px; width: fit-content; border-radius: 999px; background: color-mix(in srgb, var(--line) 70%, transparent); }
+  .tabs button { font: 500 15px var(--sans); color: var(--soft); background: none; border: 0; padding: 7px 16px; border-radius: 999px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / 12%); }
+  .caption { text-align: center; color: var(--soft); max-width: 52ch; margin: 12px auto 0; min-height: 3.1em; font-size: 16px; }
+
+  /* Works with: words beside a screenshot, alternating sides. */
+  section.feature {
+    max-width: 1100px; padding-top: 80px; display: grid; grid-template-columns: minmax(240px, 1fr) 1.6fr;
+    gap: 48px; align-items: center;
+  }
+  section.feature.flip { grid-template-columns: 1.6fr minmax(240px, 1fr); }
+  section.feature.flip .words { order: 2; }
+  section.feature h2 { text-align: left; font-size: 30px; }
+  section.feature p { color: var(--soft); margin: 0 0 10px; }
+  .shot { border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); outline: 1px solid var(--line); background: var(--card); }
+  .shot img { width: 100%; height: auto; display: block; }
+  /* A whole window, with its own corners and shadow (the Mail screenshots). */
+  .shot.bare { border-radius: 0; overflow: visible; box-shadow: none; outline: none; background: none; }
+
+  /* Install */
+  section { padding: 56px 0 0; max-width: 620px; margin: 0 auto; }
+  section h2 { font: 600 26px/1.2 var(--serif); margin: 0 0 14px; text-align: center; }
+  ol.steps { padding: 0; margin: 0; counter-reset: step; list-style: none; }
+  ol.steps li { counter-increment: step; position: relative; padding-left: 38px; margin: 0 0 12px; }
+  ol.steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--wax-soft); color: var(--wax); font: 600 14px/26px var(--sans); text-align: center;
+  }
+  .promise { margin: 18px 0 0; color: var(--soft); font-size: 15px; }
+  details { margin: 18px 0 0; color: var(--soft); font-size: 15px; }
+  summary { cursor: pointer; color: var(--ink); }
+  details p { margin: 10px 0 0; }
+  code, .hash { font: 13px/1.5 var(--mono); }
+  pre { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--card); outline: 1px solid var(--line); overflow-x: auto; }
+  .hash { word-break: break-all; color: var(--ink); }
+
+  footer { padding: 64px 0 48px; text-align: center; color: var(--faint); font-size: 14px; }
+  footer img { width: 26px; height: 26px; display: block; margin: 0 auto 10px; opacity: .9; }
+
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; gap: 32px; max-width: 860px; padding: 40px 24px 0; }
+    header { text-align: center; }
+    header img.icon { margin: 0 auto 14px; }
+    .lead { max-width: 32ch; margin-left: auto; margin-right: auto; }
+    .actions { justify-content: center; }
+  }
+  @media (max-width: 860px) {
+    section.feature, section.feature.flip { grid-template-columns: 1fr; gap: 20px; padding-top: 56px; }
+    section.feature.flip .words { order: 0; }
+    section.feature h2, section.feature .words { text-align: center; }
+  }
+  @media (max-width: 760px) {
+    h1 { font-size: 44px; }
+    .lead { font-size: 20px; }
+    .tabs button { padding: 6px 11px; font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .window picture, .button { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+<header>
+  <img class="icon" src="images/icon.png" width="80" height="80" alt="">
+  <h1>Lacre</h1>
+  <p class="lead">OpenPGP for your Mac.</p>
+  <p class="intro">Encrypt, decrypt and sign messages, files and emails. A native Mac app that keeps OpenPGP simple.</p>
+  <div class="actions">
+    <a class="button" href="https://github.com/afonsoarriaga/lacre/releases/download/v2.0/Lacre-2.0.dmg">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12"/></svg>
+      Download for Mac
+    </a>
+    <a class="button quiet" href="https://github.com/afonsoarriaga/lacre">Source code</a>
+  </div>
+  <p class="meta">Free and open source · Version 2.0 · macOS 26 or later</p>
+</header>
+
+<div class="demo" id="demo">
+  <div class="window">
+    <picture class="on" data-tab="0">
+      <source srcset="images/read-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="images/read-light.png" width="1600" height="1160" alt="A decrypted email from Margaret Hamilton with the landing software attached, signed by her and verified by you.">
+    </picture>
+    <picture data-tab="1">
+      <source srcset="images/compose-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="images/compose-light.png" width="1600" height="1160" loading="lazy" alt="Writing a reply to Margaret Hamilton about the landing software, ready to sign and encrypt.">
+    </picture>
+    <picture data-tab="2">
+      <source srcset="images/contacts-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="images/contacts-light.png" width="1600" height="1160" loading="lazy" alt="Contacts: Margaret Hamilton, verified by you, with her fingerprint.">
+    </picture>
+  </div>
+  <div class="tabs" role="tablist" aria-label="What Lacre does">
+    <button role="tab" aria-selected="true" data-tab="0">Read</button>
+    <button role="tab" aria-selected="false" data-tab="1">Write</button>
+    <button role="tab" aria-selected="false" data-tab="2">Contacts</button>
+  </div>
+  <p class="caption" aria-live="polite">Drop or paste a message, a file or an email. Lacre decrypts it and tells you who signed it.</p>
+</div>
+</div>
+
+<main class="wrap">
+
+  <section class="feature">
+    <div class="words">
+      <h2>Works with YubiKey</h2>
+      <p>Your private key stays on your YubiKey. Plug it in: Lacre finds your key, or sets up an empty YubiKey in less than 30 seconds. Your PIN unlocks it each time you decrypt or sign.</p>
+      <p>No YubiKey? Lacre locks your key to your Mac, and Touch ID or your Mac’s password unlocks it.</p>
+    </div>
+    <picture class="shot">
+      <source srcset="images/key-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="images/key-light.png" width="1600" height="2060" loading="lazy" alt="My Key: your OpenPGP keys live on your YubiKey 5, ready to decrypt and sign, with your public key and the changes your YubiKey can sign.">
+    </picture>
+  </section>
+
+  <section class="feature flip">
+    <div class="words">
+      <h2>Works with Apple&nbsp;Mail</h2>
+      <p>Click <strong>Decrypt</strong> and read encrypted emails right in Mail. Signed emails are checked as they open, and Lacre tells you who signed, whether you verified them, and when the sender isn’t who the key says.</p>
+      <p>Turn on Mail’s lock and seal, and Lacre signs and encrypts your email as it goes.</p>
+    </div>
+    <picture class="shot bare">
+      <source srcset="images/mail-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="images/mail-light.png" width="1476" height="1148" loading="lazy" alt="Apple Mail showing an email from Margaret Hamilton, decrypted by Lacre and signed by her (verified), with the landing software attached.">
+    </picture>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <ol class="steps">
+      <li><a href="https://github.com/afonsoarriaga/lacre/releases/download/v2.0/Lacre-2.0.dmg">Download Lacre</a>, open <strong>Lacre-2.0.dmg</strong> and drag Lacre into Applications.</li>
+      <li>Open Lacre, and plug in your YubiKey or click <strong>Create My Key</strong>.</li>
+      <li>In Apple Mail, choose <strong>Settings ▸ Extensions</strong> and tick <strong>Lacre</strong>.</li>
+    </ol>
+    <p class="promise">Open source and free. Lacre only goes online to find, refresh and publish keys, and has no tracking.</p>
+    <details>
+      <summary>How to check the download</summary>
+      <p>GitHub builds the disk image from Lacre’s source code and runs every test; it’s then signed with Lacre’s Developer ID and notarised by Apple. The <a href="https://github.com/afonsoarriaga/lacre/releases">release page</a> lists its SHA-256 checksum. To check that your copy came from that build, with the GitHub CLI:</p>
+      <pre><code>gh attestation verify Lacre-2.0.dmg --repo afonsoarriaga/lacre</code></pre>
+      <p>Or compare its checksum with the release page: <code>shasum -a 256 Lacre-2.0.dmg</code></p>
+    </details>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <img src="images/icon.png" width="26" height="26" alt="">
+  <p>Lacre is free software under the <a href="https://github.com/afonsoarriaga/lacre/blob/main/LICENSE">GNU General Public License, version 3</a>.<br>
+    <a href="https://github.com/afonsoarriaga/lacre">Source code</a> ·
+    <a href="https://github.com/afonsoarriaga/lacre/issues">Report a problem</a> ·
+    <a href="https://github.com/afonsoarriaga/lacre/security">Report a security problem</a> ·
+    <a href="mailto:support@lacre.cc">support@lacre.cc</a></p>
+</footer>
+
+<script>
+  (() => {
+    const captions = [
+      "Drop or paste a message, a file or an email. Lacre decrypts it and tells you who signed it.",
+      "Write to anyone in your contacts. Lacre signs and encrypts it, for them and for you.",
+      "Lacre finds people’s keys by email. Compare a fingerprint once, and they’re verified.",
+    ];
+    const pictures = document.querySelectorAll(".window picture");
+    const tabs = document.querySelectorAll(".tabs button");
+    const caption = document.querySelector(".caption");
+    let current = 0, timer = null;
+    const show = (i) => {
+      current = i;
+      pictures.forEach((p) => p.classList.toggle("on", +p.dataset.tab === i));
+      tabs.forEach((t) => t.setAttribute("aria-selected", String(+t.dataset.tab === i)));
+      caption.textContent = captions[i];
+    };
+    tabs.forEach((t) => t.addEventListener("click", () => { stop(); show(+t.dataset.tab); }));
+    const stop = () => { clearInterval(timer); timer = null; };
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still) {
+      timer = setInterval(() => show((current + 1) % pictures.length), 5000);
+      document.getElementById("demo").addEventListener("pointerenter", stop, { once: true });
+    }
+  })();
+</script>
+</body>
+</html>

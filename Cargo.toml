@@ -1,0 +1,52 @@
+[workspace]
+resolver = "3"
+members = ["core", "ffi", "spike", "tools/uniffi-bindgen-swift"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.88"
+license = "GPL-3.0-only"
+publish = false
+
+# All versions are pinned exactly. See docs/DECISIONS.md before bumping any of these:
+# openpgp-card-rpgp constrains the rPGP version.
+[workspace.dependencies]
+pgp = { version = "=0.21.1" }
+openpgp-card = "=0.7.0"
+openpgp-card-rpgp = "=0.9.1"
+card-backend-pcsc = "=0.5.2"
+pcsc = "=2.9.0"
+secrecy = "=0.10.3"
+zeroize = { version = "=1.9.1", features = ["derive"] }
+# SAFETY: openpgp-card logs raw APDUs (including the PIN and decrypted session keys)
+# at debug/trace level. These features compile debug/trace logging out of every crate
+# in the graph, because Cargo unifies features. Do not remove.
+log = { version = "0.4", features = ["max_level_info", "release_max_level_off"] }
+anyhow = "1"
+thiserror = "2"
+clap = { version = "4", features = ["derive"] }
+rpassword = "7"
+rand = "=0.8.8"
+hex = "0.4"
+# SHA-1 only for Web Key Directory addresses (the WKD spec requires it); not used for security.
+sha1 = "=0.10.7"
+# Email (MIME) parsing for PGP/MIME (D17). Default features: no CJK legacy charsets.
+mail-parser = { version = "=1.0.1", default-features = false }
+# Several files, or a message with files, as one tar archive (D18), like GnuPG's gpgtar.
+# No default features: no extended attributes.
+tar = { version = "=0.4.46", default-features = false }
+# A key on this Mac (D10): its 24-word recovery phrase (BIP39 English word list, CC0-1.0)
+# and the two keys made from it (HKDF-SHA256). No default features: no other languages.
+bip39 = { version = "=3.0.0", default-features = false, features = ["zeroize"] }
+hkdf = "=0.12.4"
+sha2 = "=0.10.9"
+# MPL-2.0 (approved 2026-11-08). No default features in the linked library; the bindgen
+# tool crate enables what it needs.
+uniffi = { version = "=0.32.2", default-features = false }
+
+[workspace.lints.clippy]
+disallowed_methods = "deny"
+
+# Crypto dependencies are painfully slow unoptimized (RSA keygen in tests).
+[profile.dev.package."*"]
+opt-level = 2
