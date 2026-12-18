@@ -18,6 +18,7 @@ open build/DerivedData/Build/Products/Debug/Lacre.app
 | Disk image, unsigned (Release, universal, licences in About; GitHub signs and notarises it) | `scripts/package.sh` → `build/dist/Lacre-<version>.dmg` |
 | Release built on GitHub (D3) | push a tag like `v2.0`: a draft release with the signed, notarised disk image and its checksum (see Releases) |
 | Sign a release build as GitHub does (any Apple certificate; no notarising) | `scripts/sign-release.sh <Lacre.app> "<identity>" <team ID>` |
+| Mac App Store package (Apple Distribution and Mac Installer Distribution certificates in the keychain; the two App Store profiles from developer.apple.com); upload with Transporter | `scripts/appstore.sh <team ID> <Lacre profile> <Lacre Mail profile>` → `build/appstore/Lacre-<version>-<build>.pkg` |
 | Rust tests only | `cargo test --workspace` |
 | Lints, which must be clean | `cargo clippy --workspace --all-targets -- -D warnings` |
 | Swift package tests (needs the XCFramework) | `swift test --package-path apple/LacreKit` |

@@ -88,6 +88,15 @@ count · D17 Emails · D18 Several files, one archive · D19 Input from other ap
 - `scripts/package.sh` writes `build/dist/Lacre-<version>.dmg`: the app, an Applications shortcut
   and `packaging/Read Me First.txt` (`scripts/make-dmg.sh`). Release builds don't get the
   `get-task-allow` entitlement, so debuggers can't attach.
+- **Mac App Store.** The same app goes to the App Store, built on the maintainer's Mac by
+  `scripts/appstore.sh`: the Release build, the app group as for a team build, each bundle's App
+  Store profile embedded, and the identifiers the profiles name (`application-identifier`,
+  `team-identifier`) added to the entitlements, as Xcode does. Signed with Apple Distribution,
+  then an installer package signed with Mac Installer Distribution, uploaded with Transporter.
+  The entitlements are the ones the disk image has: all are allowed on the App Store. Both
+  bundles carry a privacy manifest (`PrivacyInfo.xcprivacy`): no tracking, no data collected,
+  and the reasons for the calls Apple asks about (UserDefaults: the app's own and the group's;
+  file details: the containers' files and files the user chose).
 - **Size.** The Rust core is in both the app and the Mail extension, for both Apple Silicon and
   Intel. The Cargo release profile builds it with link-time optimisation in one codegen unit,
   and Xcode strips the symbol tables of Release builds (`DEPLOYMENT_POSTPROCESSING`, as an
