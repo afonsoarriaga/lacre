@@ -50,7 +50,7 @@ for (index, shot) in shots.enumerated() {
     let rect = CGRect(x: (CGFloat(width) - size.width) / 2, y: box.minY + (box.height - size.height) / 2, width: size.width, height: size.height)
     let rounded = CGPath(roundedRect: rect, cornerWidth: 28, cornerHeight: 28, transform: nil)
     // Mail's picture is a whole window with its own shadow, on a clear background: as it is.
-    if picture.alphaInfo != .none && picture.alphaInfo != .noneSkipLast && picture.alphaInfo != .noneSkipFirst {
+    if shot.file.hasPrefix("mail") {
         context.draw(picture, in: rect)
     } else {
     context.saveGState()
