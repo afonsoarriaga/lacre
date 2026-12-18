@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- Lacre's privacy policy, at https://lacre.cc/privacy (linked from the App Store). Same
+     colours and fonts as index.html; no external fonts, scripts or trackers. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Lacre</title>
+<meta name="description" content="Lacre collects nothing. Your keys, contacts and settings stay on your Mac.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151413" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://lacre.cc/privacy">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<style>
+  :root {
+    --bg: #f7f3ec;
+    --ink: #1c1a17;
+    --soft: #6b635b;
+    --faint: #9a9189;
+    --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+    --sans: system-ui, -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1a1816; --ink: #f2ede6; --soft: #a8a097; --faint: #7d756d; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 56px 0 8px; }
+  header a.home { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--soft); font-size: 15px; }
+  header a.home img { width: 32px; height: 32px; }
+  h1 { font: 700 44px/1.05 var(--serif); letter-spacing: -0.02em; margin: 28px 0 24px; }
+  p, ul { margin: 0 0 18px; }
+  ul { padding-left: 22px; }
+  li { margin: 0 0 10px; }
+  .updated { color: var(--faint); font-size: 15px; margin-top: 32px; }
+  footer { padding: 48px 0; color: var(--faint); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<header>
+  <a class="home" href="/"><img src="images/icon.png" width="32" height="32" alt="">Lacre</a>
+</header>
+
+<h1>Privacy</h1>
+
+<p><strong>Lacre collects nothing.</strong> No accounts, no analytics, no ads, no tracking, no crash reports sent to us.</p>
+
+<p><strong>Your data stays on your Mac.</strong> Your keys, contacts and settings are kept in Lacre’s own storage on your Mac, shared only with its Mail extension. Your private key stays on your YubiKey, or is locked by your Mac’s Secure Enclave. Emails decrypted in Mail are kept in memory only and never written to disk.</p>
+
+<p><strong>When Lacre goes online.</strong> Only to find or update keys:</p>
+<ul>
+  <li><strong>keys.openpgp.org:</strong> when you look up someone’s key, publish yours, or when a contact’s key is about to expire. It receives the email address or fingerprint looked up; when you publish, your public key, and keys.openpgp.org then emails you to confirm. See <a href="https://keys.openpgp.org/about/privacy/">its privacy policy</a>.</li>
+  <li><strong>The email address’s own domain (WKD):</strong> for example example.org, asked for the key of someone at that domain. It receives a scrambled form of the part before the @.</li>
+  <li><strong>The address on your YubiKey</strong>, if it has one: when you set Lacre up, your public key is fetched from it.</li>
+</ul>
+<p>These services see your IP address, as any website does. Nothing else leaves your Mac.</p>
+
+<p><strong>This website</strong> uses no cookies and no analytics. It’s served by Cloudflare, and downloads come from GitHub, which handle connection data such as IP addresses to deliver them.</p>
+
+<p><strong>The App Store:</strong> if you chose to share analytics with app developers in your Mac’s settings, Apple may show us anonymous usage and crash statistics.</p>
+
+<p>Questions: <a href="mailto:support@lacre.cc">support@lacre.cc</a></p>
+
+<p class="updated">Last updated 18 December 2026.</p>
+</main>
+
+<footer class="wrap">
+  <a href="/">Lacre</a> · <a href="https://github.com/afonsoarriaga/lacre">Source code</a> · <a href="mailto:support@lacre.cc">support@lacre.cc</a>
+</footer>
+
+</body>
+</html>
