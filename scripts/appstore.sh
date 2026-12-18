@@ -52,8 +52,10 @@ BUILD=$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$APP/Contents/Info.p
 for plist in "$APP/Contents/Info.plist" "$MAIL/Contents/Info.plist"; do
   /usr/libexec/PlistBuddy -c "Set :LacreAppGroup $GROUP" "$plist"
 done
-cp "$APP_PROFILE" "$APP/Contents/embedded.provisionprofile"
-cp "$MAIL_PROFILE" "$MAIL/Contents/embedded.provisionprofile"
+cp -X "$APP_PROFILE" "$APP/Contents/embedded.provisionprofile"
+cp -X "$MAIL_PROFILE" "$MAIL/Contents/embedded.provisionprofile"
+# No extended attributes (a downloaded profile's quarantine flag): the App Store refuses them.
+xattr -cr "$APP"
 
 # The entitlements: as for a team build, plus the identifiers the App Store checks against
 # the profiles (Xcode adds these itself when it signs).
@@ -74,6 +76,7 @@ codesign --force --options runtime --timestamp --sign "$SIGN" \
 codesign --force --options runtime --timestamp --sign "$SIGN" \
   --entitlements "$ENTITLEMENTS/Lacre.entitlements" "$APP"
 codesign --verify --deep --strict "$APP"
+! xattr -lr "$APP" | grep -q com.apple.quarantine || { echo "Quarantine flag left in $APP" >&2; exit 1; }
 for bundle in "$APP" "$MAIL"; do
   test -f "$bundle/Contents/Resources/PrivacyInfo.xcprivacy" \
     || { echo "No privacy manifest in $bundle" >&2; exit 1; }

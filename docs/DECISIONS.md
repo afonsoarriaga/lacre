@@ -57,7 +57,7 @@ count · D17 Emails · D18 Several files, one archive · D19 Input from other ap
 
 ### D2. Platform and the Rust–Swift bridge
 - **macOS 26 or later**, universal (arm64 and x86_64), sandboxed, hardened runtime. Bundle ID
-  `io.github.afonsoarriaga.Lacre`; version `2.0`, build 20 (`scripts/gen_xcodeproj.py`).
+  `io.github.afonsoarriaga.Lacre`; version `2.0`, build 21 (`scripts/gen_xcodeproj.py`).
   Entitlements: smart cards, outgoing network, files the user chooses.
 - **Rust core, Swift app.** `core/` (`lacre-core`) holds all OpenPGP and card logic. `ffi/`
   (`lacre-ffi`) is the only crate Swift sees: small, UI-shaped types made with UniFFI
