@@ -98,10 +98,15 @@ count · D17 Emails · D18 Several files, one archive · D19 Input from other ap
   and the reasons for the calls Apple asks about (UserDefaults: the app's own and the group's;
   file details: the containers' files and files the user chose).
 - **Size.** The Rust core is in both the app and the Mail extension, for both Apple Silicon and
-  Intel. The Cargo release profile builds it with link-time optimisation in one codegen unit,
-  and Xcode strips the symbol tables of Release builds (`DEPLOYMENT_POSTPROCESSING`, as an
-  archive does; the dSYMs keep them). The disk image went from 26 to 21 MB. Panics still unwind:
-  UniFFI turns them into errors.
+  Intel. The Cargo release profile builds it with link-time optimisation in one codegen unit, and
+  the crates that handle messages, keys and cards for size (`opt-level = "z"`); the cryptography
+  keeps full speed, because building it for size too makes large files about 30% slower and saves
+  little. Release builds in Xcode leave out code nothing uses (`DEAD_CODE_STRIPPING`), the list
+  of exported symbols, which only a library needs (`LD_EXPORT_SYMBOLS = NO`), and the symbol
+  tables (`DEPLOYMENT_POSTPROCESSING`, as an archive does; the dSYMs keep them). The disk image
+  is compressed with LZMA (`ULMO`). Together: the app from 46 to 25 MB, the disk image from 21 to
+  9 MB. Panics still unwind: UniFFI turns them into errors. A single core shared by the app and
+  the extension would save about 9 MB more, but needs a framework to embed and sign; not done.
 - **Signing and notarising on GitHub.** The build job has no secrets and builds without a team.
   A separate `sign` job, the only one with the Developer ID certificate and the notary key
   (repository secrets), takes the built app and runs `scripts/sign-release.sh`: it writes the

@@ -53,6 +53,17 @@ disallowed_methods = "deny"
 lto = true
 codegen-units = 1
 
+# The code that handles messages, keys and cards is built for size (D3). The cryptography isn't:
+# it stays at full speed.
+[profile.release.package]
+lacre-core.opt-level = "z"
+lacre-ffi.opt-level = "z"
+mail-parser.opt-level = "z"
+openpgp-card.opt-level = "z"
+openpgp-card-rpgp.opt-level = "z"
+pgp.opt-level = "z"
+tar.opt-level = "z"
+
 # Crypto dependencies are painfully slow unoptimized (RSA keygen in tests).
 [profile.dev.package."*"]
 opt-level = 2
