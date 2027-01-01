@@ -262,7 +262,7 @@ struct DoneView: View {
         }
         if AppleMail.isLacreOn != true {
             VStack(spacing: 6) {
-                Message("Use Apple Mail? Lacre can decrypt, check and send emails there.\nIn Mail ▸ Settings ▸ Extensions, tick Lacre.")
+                Message("Use Apple Mail? Lacre can encrypt, decrypt and sign emails, and check signatures, directly in Mail.\nIn Mail ▸ Settings ▸ Extensions, tick Lacre.")
                 Button("Open Apple Mail", action: AppleMail.open)
             }
             .padding(.top, 14)
