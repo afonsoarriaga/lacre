@@ -260,6 +260,13 @@ struct DoneView: View {
                 .controlSize(.large)
                 .padding(.top, 6)
         }
+        if AppleMail.isLacreOn != true {
+            VStack(spacing: 6) {
+                Message("Use Apple Mail? Lacre can decrypt, check and send emails there.\nIn Mail ▸ Settings ▸ Extensions, tick Lacre.")
+                Button("Open Apple Mail", action: AppleMail.open)
+            }
+            .padding(.top, 14)
+        }
         DisclosureGroup("Details") {
             VStack(alignment: .leading, spacing: 4) {
                 Text(sourceText)

@@ -503,6 +503,7 @@ struct MacKeyView: View {
 
     var body: some View {
         Form {
+            KeyExpirySection()
             Section {
                 HStack(spacing: 16) {
                     HeroIcon(symbol: "lock.laptopcomputer", size: 64)
@@ -526,7 +527,7 @@ struct MacKeyView: View {
             }
             if let key = app.ownKey {
                 MyKeySection(key: key)
-                ChangeKeySection(key: key, yubiKey: nil)
+                ChangeKeySection(key: key)
             }
             Section {
                 LabeledContent {

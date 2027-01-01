@@ -8,7 +8,7 @@
 	<!-- The YubiKey's OpenPGP application over PC/SC (CryptoTokenKit). -->
 	<key>com.apple.security.smartcard</key>
 	<true/>
-	<!-- Key lookup: keys.openpgp.org, WKD, the YubiKey's key URL. -->
+	<!-- Key lookup (keys.openpgp.org, WKD, the YubiKey's key URL) and the update check (D28). -->
 	<key>com.apple.security.network.client</key>
 	<true/>
 	<!-- Files the user drops, opens or saves. -->

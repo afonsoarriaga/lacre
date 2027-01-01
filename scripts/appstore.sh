@@ -52,6 +52,8 @@ BUILD=$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$APP/Contents/Info.p
 for plist in "$APP/Contents/Info.plist" "$MAIL/Contents/Info.plist"; do
   /usr/libexec/PlistBuddy -c "Set :LacreAppGroup $GROUP" "$plist"
 done
+# The App Store updates this copy: no check for a newer version at lacre.cc (D28).
+/usr/libexec/PlistBuddy -c "Set :LacreChecksForUpdates false" "$APP/Contents/Info.plist"
 cp -X "$APP_PROFILE" "$APP/Contents/embedded.provisionprofile"
 cp -X "$MAIL_PROFILE" "$MAIL/Contents/embedded.provisionprofile"
 # No extended attributes (a downloaded profile's quarantine flag): the App Store refuses them.

@@ -27,7 +27,12 @@ struct MainView: View {
                 SidebarRow(section: section, showShortcut: keys.isCommandHeld)
                     .tag(section)
             }
-            .safeAreaInset(edge: .bottom) { InMail() }
+            .safeAreaInset(edge: .bottom) {
+                VStack(spacing: 0) {
+                    if let version = model.newerVersion { NewVersion(version: version) }
+                    InMail()
+                }
+            }
             .navigationSplitViewColumnWidth(min: 180, ideal: 200, max: 240)
         } detail: {
             Group {
@@ -73,6 +78,10 @@ struct MainView: View {
             if case .success(let urls) = result { model.handle(fileURLs: urls) }
         }
         .onAppear { keys.start(paste: model.pasteFromClipboard) }
+        .task { await model.checkForUpdate() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            Task { await model.checkForUpdate() }
+        }
         .onDisappear {
             keys.stop()
             model.windowClosed()
@@ -138,9 +147,49 @@ struct MainView: View {
     }
 }
 
+/// A newer Lacre is out (UX §1, D28): opens lacre.cc in the browser.
+private struct NewVersion: View {
+    @Environment(\.openURL) private var openURL
+    let version: String
+
+    var body: some View {
+        Button {
+            openURL(UpdateCheck.downloadPage)
+        } label: {
+            Label {
+                Text("Lacre \(version) is available")
+            } icon: {
+                Image(systemName: "arrow.down.circle").frame(width: 18)
+            }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 18)
+        .padding(.top, 12)
+        .help("Download it from lacre.cc")
+    }
+}
+
+/// Apple Mail, as Lacre sees it (D27).
+enum AppleMail {
+    private static let id = "com.apple.mail"
+
+    static func open() {
+        guard let mail = NSWorkspace.shared.urlForApplication(withBundleIdentifier: id) else { return }
+        NSWorkspace.shared.openApplication(at: mail, configuration: .init())
+    }
+
+    /// Whether Lacre was on the last time Mail opened; `nil` when there's no way to know.
+    static var isLacreOn: Bool? {
+        guard MailLink.isShared else { return nil }
+        return MailLink.isOnInMail(
+            mailOpened: NSRunningApplication.runningApplications(withBundleIdentifier: id).first?.launchDate)
+    }
+}
+
 /// Apple Mail, at the bottom of the sidebar (UX §1, D27): whether Lacre was on the last time Mail
-/// opened, and how to change
-/// it. Only Mail's settings can turn an extension on or off, and Apple doesn't tell the app, so
+/// opened, and how to change it. Only Mail's settings can turn an extension on or off, and Apple doesn't tell the app, so
 /// the state comes from the extension (MailLink). Without the shared folder (an ad-hoc build)
 /// there's no state, only how to turn it on.
 private struct InMail: View {
@@ -152,7 +201,11 @@ private struct InMail: View {
             isShowingHow = true
         } label: {
             HStack {
-                Label("Apple Mail", systemImage: "envelope")
+                Label {
+                    Text("Apple Mail")
+                } icon: {
+                    Image(systemName: "envelope").frame(width: 18)
+                }
                 Spacer()
                 if let isOn {
                     Text(isOn ? "On" : "Off").foregroundStyle(.secondary)
@@ -169,11 +222,7 @@ private struct InMail: View {
             refresh()
         }
         .alert("Lacre in Apple Mail", isPresented: $isShowingHow) {
-            Button("Open Apple Mail") {
-                if let mail = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.mail") {
-                    NSWorkspace.shared.openApplication(at: mail, configuration: .init())
-                }
-            }
+            Button("Open Apple Mail", action: AppleMail.open)
             .keyboardShortcut(.defaultAction)
             Button("Cancel", role: .cancel) {}
         } message: {
@@ -189,9 +238,7 @@ private struct InMail: View {
     }
 
     private func refresh() {
-        guard MailLink.isShared else { return }
-        let mail = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.mail").first
-        isOn = MailLink.isOnInMail(mailOpened: mail?.launchDate)
+        isOn = AppleMail.isLacreOn
     }
 }
 
@@ -206,10 +253,9 @@ private struct SidebarRow: View {
             Spacer()
             if section == .yubiKey {
                 Circle()
-                    .fill(model.keyIsOnThisMac ? .green : model.yubiKeyStatus.dotColor)
+                    .fill(dotColor)
                     .frame(width: 8, height: 8)
-                    .accessibilityLabel(
-                        model.keyIsOnThisMac ? "Key on this Mac, ready" : "YubiKey \(model.yubiKeyStatus.spokenStatus)")
+                    .accessibilityLabel(spokenStatus)
             }
             if showShortcut {
                 Text("⌘\(section.rawValue)")
@@ -221,6 +267,20 @@ private struct SidebarRow: View {
 
     private var title: String { section.title(model.deviceName) }
     private var symbol: String { section.symbol }
+
+    private var dotColor: Color {
+        if model.ownKeyExpiry != nil { return .orange }
+        return model.keyIsOnThisMac ? .green : model.yubiKeyStatus.dotColor
+    }
+
+    private var spokenStatus: String {
+        let status = model.keyIsOnThisMac ? "Key on this Mac, ready" : "YubiKey \(model.yubiKeyStatus.spokenStatus)"
+        return switch model.ownKeyExpiry {
+        case .soon: status + ". Your key expires soon"
+        case .passed: status + ". Your key has expired"
+        case nil: status
+        }
+    }
 }
 
 extension AppModel.Section {

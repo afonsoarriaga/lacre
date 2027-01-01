@@ -54,6 +54,10 @@ Drop or paste anywhere in the window and Lacre goes to the right section: a mess
 signature to Read, someone's key to Contacts, text or files to Compose (a file that's encrypted
 goes to Read). Pasting into a text field pastes there.
 
+At the bottom of the sidebar, **Apple Mail** On/Off (§8a). Above it, only when there's a newer
+version: **Lacre {2.2} is available**, which opens lacre.cc in the browser. Not in the App Store
+version: the App Store updates it.
+
 ## 2. First launch
 
 One step at a time; each continues by itself when it's done.
@@ -65,7 +69,7 @@ One step at a time; each continues by itself when it's done.
 | An empty YubiKey 5 | **Your YubiKey is empty** | "The YubiKey ending in {1234} has no keys yet. Lacre can make your key and put it on this YubiKey." · "Made a key with Lacre before? **Use Recovery Phrase…**" | **Create My Key…** (§6a) |
 | Reading | **Reading your YubiKey…** | | |
 | Finding your key | **Finding your key…** | "Looking it up from your YubiKey's details." | |
-| Done | **You're ready, {first name}.** (with the seal) | Where your key is ("Your key for {email} is locked to this Mac. Have a YubiKey? You can move your key there later, under My Key."). For a key Lacre just made: "Publish your public key on keys.openpgp.org?" | **Not Now** · **Publish…** (the box from §6), or **Start** |
+| Done | **You're ready, {first name}.** (with the seal) | Where your key is ("Your key for {email} is locked to this Mac. Have a YubiKey? You can move your key there later, under My Key."). For a key Lacre just made: "Publish your public key on keys.openpgp.org?" | **Not Now** · **Publish…** (the box from §6), or **Start**. Below, unless Lacre is already on in Mail: "Use Apple Mail? Lacre can decrypt, check and send emails there. In Mail ▸ Settings ▸ Extensions, tick Lacre." **Open Apple Mail** |
 | Key not found | **Lacre couldn't find your public key** | "Drop your public key file here, or choose it." · "No key file? **Get Your Public Key from Your YubiKey…**" | **Choose File…** · **Try Again** |
 | Offline | **You're offline** | "Lacre needs the internet to find your public key." | **Try Again** · **Choose File…** |
 | Lookup service down | **The key lookup service isn't answering** | "Try again in a few minutes." | **Try Again** · **Choose File…** |
@@ -154,7 +158,7 @@ Drag an email from Apple Mail, drop a saved `.eml`, or drop Gmail's `encrypted.a
   inside the encryption;
 - **From**, **To**, **Cc** and **Date**, names with the address in grey;
 - the text, never as a web page: no pictures, styles or remote content;
-- attachments, one row each, with **Save…**. Files encrypted on their own next to an inline-PGP
+- attachments, one row each, with **Save…**; or drag one to a folder. Files encrypted on their own next to an inline-PGP
   text (as Mailvelope sends them) are decrypted with it, with the same PIN or Touch ID.
 
 Only what was signed is shown. When a signature is shown and the headers came from outside it:
@@ -166,8 +170,8 @@ that address. Don't rely on the From line." Names, subjects and file names show 
 
 ### 3.4 An archive
 A `Message.tar.gpg` from Lacre (or GnuPG's `gpgtar`): the banner, then on one sheet of paper the
-message (if there's one) and each file with its icon, size and **Save…**. Copy Text only when
-there's text.
+message (if there's one) and each file with its icon, size and **Save…**; or drag one to a folder.
+Copy Text only when there's text.
 
 ## 4. Compose
 
@@ -257,6 +261,16 @@ own line.
 - Not plugged in: **Plug in your YubiKey** "Your OpenPGP keys live on your {YubiKey 5 / Ledger}
   ending in {1234}. Plug it in to see its status, change its PIN or update your OpenPGP
   certificate." (the device last seen with your keys, a spare included)
+
+**When your key expires within 60 days, or has expired**, a warning above everything else, and the
+sidebar's dot is orange:
+- **Your key expires on {date}** "After that, people can't send you encrypted messages until you
+  renew it."
+- **Your key expired on {date}** "People can't send you encrypted messages until you renew it. You
+  can still read the ones you have."
+
+With **Renew…** (the same box as below), or the reason it can't be renewed here ("Plug in your
+YubiKey to update your OpenPGP certificate.").
 
 **The device** (when plugged in): **Decrypting** ✓ Ready · **Signing** ✓ Ready · **PIN** "{n}
 attempts left" **Change PIN…** (or **Unlock PIN…** when locked) · **Admin PIN** (YubiKeys) "{n}
@@ -581,7 +595,8 @@ icon; each banner starts with an emoji, and Lacre's panel uses the same ones.
   ⌘V paste anywhere, ⌘↩ the Compose button, ⌘F search Contacts, Esc cancels a sheet.
 - The arrow keys move between sections. Choosing Compose there leaves the cursor in the sidebar;
   Compose takes it only when an action opens it (Reply, Write Message, a paste or a drop).
-- Drag out the encrypted result, and decrypted text as text.
+- Drag out the encrypted result, decrypted text as text, and an email's or an archive's files to a
+  folder.
 - VoiceOver labels on every status icon; hardware sheets announce themselves ("Touch your
   YubiKey"). Dynamic Type, full dark mode, Reduce Motion respected.
 

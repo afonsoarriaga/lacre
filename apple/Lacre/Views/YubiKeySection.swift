@@ -16,10 +16,11 @@ struct YubiKeySection: View {
             } else {
                 // Your key and its online copy don't need the YubiKey: always shown.
                 Form {
+                    KeyExpirySection()
                     Section { notReady }
                     if let key = model.ownKey {
                         MyKeySection(key: key)
-                        ChangeKeySection(key: key, yubiKey: nil)
+                        ChangeKeySection(key: key)
                     }
                     if model.setup?.deviceName.kind == .yubiKey { SpareYubiKeySection() }
                     if let erasable = model.erasableYubiKey {
@@ -31,6 +32,7 @@ struct YubiKeySection: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .renewKeyAlert()
         // Fresh PIN counter each time it's shown. Read-only.
         .onAppear { model.monitor.refresh() }
     }
@@ -102,6 +104,7 @@ private struct ReadyView: View {
 
     var body: some View {
         Form {
+            KeyExpirySection()
             Section {
                 HStack(spacing: 16) {
                     HeroIcon(symbol: "key.horizontal.fill", size: 64)
@@ -161,7 +164,7 @@ private struct ReadyView: View {
             }
             if let key = app.ownKey {
                 MyKeySection(key: key)
-                ChangeKeySection(key: key, yubiKey: info)
+                ChangeKeySection(key: key)
             }
             if info.isYubiKey { SpareYubiKeySection() }
         }
@@ -271,7 +274,7 @@ struct MyKeySection: View {
             }
             LabeledContent("Expires") {
                 Text(key.encryptionExpires.map { $0.formatted(date: .long, time: .omitted) } ?? "Never")
-                    .foregroundStyle(expiresSoon ? .orange : .secondary)
+                    .foregroundStyle(KeyExpiry(expires: key.encryptionExpires) == nil ? Color.secondary : .orange)
             }
             if let setup = model.setup {
                 LabeledContent("Public key") {
@@ -339,10 +342,6 @@ struct MyKeySection: View {
             ? "Checked \(when). It has an older version of your key."
             : "Checked \(when). It has your latest key."
     }
-
-    private var expiresSoon: Bool {
-        key.encryptionExpires.map { $0.timeIntervalSinceNow < 60 * 24 * 3600 } ?? false
-    }
 }
 
 /// Add Email, Stop Using, Renew: each signs a new version of your key with the YubiKey and, when
@@ -350,9 +349,6 @@ struct MyKeySection: View {
 struct ChangeKeySection: View {
     @Environment(AppModel.self) private var model
     let key: ContactKey
-    /// The YubiKey, when it's plugged in and ready (changing your key needs it).
-    let yubiKey: YubiKeyInfo?
-    @State private var isConfirmingRenew = false
     @State private var isAddingEmail = false
     @State private var retiring: String?
 
@@ -362,7 +358,7 @@ struct ChangeKeySection: View {
                 Label {
                     Text(warning).foregroundStyle(.secondary)
                 } icon: {
-                    Image(systemName: isPublished ? "globe" : "signature").foregroundStyle(.secondary)
+                    Image(systemName: model.ownKeyIsPublished ? "globe" : "signature").foregroundStyle(.secondary)
                 }
                     .font(.callout)
                     .fixedSize(horizontal: false, vertical: true)
@@ -398,25 +394,14 @@ struct ChangeKeySection: View {
                 row(
                     "Renew",
                     detail: "Move the expiry date to \(model.renewalDate.formatted(date: .long, time: .omitted)).",
-                    button: Button("Renew…") { isConfirmingRenew = true })
+                    button: Button("Renew…") { model.isConfirmingRenew = true })
             }
-            .disabled(editProblem != nil)
+            .disabled(model.ownKeyEditProblem != nil)
             .padding(.vertical, 6)
         } header: {
             Text("Update your OpenPGP certificate")
         } footer: {
-            if let editProblem { Text(editProblem) }
-        }
-        .alert(
-            "Renew your key until \(model.renewalDate.formatted(date: .long, time: .omitted))?",
-            isPresented: $isConfirmingRenew
-        ) {
-            Button("Cancel", role: .cancel) {}
-            Button("Renew") { model.editOwnKey(.renew(expiresAt: model.renewalDate)) }
-        } message: {
-            Text(
-                "\(signer) signs the new date with your private key, \(model.whatUnlocksIt). Your fingerprint stays the same, so people who verified you stay verified. People see the new date once they get your updated key.\(publishNote)"
-            )
+            if let problem = model.ownKeyEditProblem { Text(problem) }
         }
         .alert(
             "Stop using \(retiring ?? "")?", isPresented: Binding(get: { retiring != nil }, set: { if !$0 { retiring = nil } })
@@ -427,11 +412,11 @@ struct ChangeKeySection: View {
             }
         } message: {
             Text(
-                "Your key will say this address is no longer yours, signed with your private key, \(model.whatUnlocksIt). People see this once they get your updated key; older copies still show the address. You can add it again later.\(publishNote)"
+                "Your key will say this address is no longer yours, signed with your private key, \(model.whatUnlocksIt). People see this once they get your updated key; older copies still show the address. You can add it again later.\(model.publishNote)"
             )
         }
         .sheet(isPresented: $isAddingEmail) {
-            AddEmailSheet(name: key.name, published: isPublished).environment(model)
+            AddEmailSheet(name: key.name, published: model.ownKeyIsPublished).environment(model)
         }
     }
 
@@ -448,42 +433,87 @@ struct ChangeKeySection: View {
         .padding(.vertical, 10)
     }
 
-    /// Changes are published straight away once your key is on keys.openpgp.org.
-    private var isPublished: Bool {
-        model.ownKeyOnline?.values.contains { $0 == .published || $0 == .pending } ?? false
-    }
-
     private var warning: String {
-        isPublished
+        model.ownKeyIsPublished
             ? "Each change is signed\(signedBy) with your private key, \(model.whatUnlocksIt), then published to keys.openpgp.org, where anyone can see it."
             : "Each change is signed\(signedBy) with your private key, \(model.whatUnlocksIt). Publish your key afterwards so people see it."
-    }
-
-    /// "Your YubiKey", or "Lacre" for a key on this Mac.
-    private var signer: String {
-        model.keyIsOnThisMac ? "Lacre" : "Your \(model.deviceName.name)"
     }
 
     private var signedBy: String {
         model.keyIsOnThisMac ? "" : " by your \(model.deviceName.name)"
     }
+}
 
-    private var publishNote: String {
-        isPublished ? " The change is then published to keys.openpgp.org." : ""
+extension AppModel {
+    /// Changes are published straight away once your key is on keys.openpgp.org.
+    fileprivate var ownKeyIsPublished: Bool {
+        ownKeyOnline?.values.contains { $0 == .published || $0 == .pending } ?? false
     }
 
-    /// Why Lacre can't change your key here, if it can't.
-    private var editProblem: String? {
-        if model.keyIsOnThisMac { return nil }
-        guard let yubiKey else { return "Plug in your \(model.deviceName.name) to update your OpenPGP certificate." }
-        guard yubiKey.pinAttemptsLeft > 0 else { return "Your \(yubiKey.deviceName.name)'s PIN is locked." }
-        guard let setup = model.setup,
-            canRenewOnYubikey(ownKey: setup.publicKey, cardSigningFingerprint: yubiKey.signing.key?.fingerprint ?? "")
-        else { return "The private part of your main key isn't on this \(yubiKey.deviceName.name), so Lacre can't update your OpenPGP certificate with it." }
-        if yubiKey.signingPinEveryTime {
-            return "This \(yubiKey.deviceName.name) asks for the PIN before every signature, so Lacre can't update your OpenPGP certificate with it."
+    fileprivate var publishNote: String {
+        ownKeyIsPublished ? " The change is then published to keys.openpgp.org." : ""
+    }
+
+    /// Who signs a change to your key: "Your YubiKey", or "Lacre" for a key on this Mac.
+    fileprivate var ownKeySigner: String {
+        keyIsOnThisMac ? "Lacre" : "Your \(deviceName.name)"
+    }
+}
+
+/// At the top of My Key (UX §6): your key expires soon, or has.
+struct KeyExpirySection: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if let expiry = model.ownKeyExpiry {
+            Section {
+                StatusBanner(tone: .warning, title: title(expiry), message: message(expiry)) {
+                    if let problem = model.ownKeyEditProblem {
+                        Text(problem).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    } else {
+                        Button("Renew…") { model.isConfirmingRenew = true }.padding(.top, 4)
+                    }
+                }
+            }
         }
-        return nil
+    }
+
+    private func title(_ expiry: KeyExpiry) -> String {
+        switch expiry {
+        case .soon(let date): "Your key expires on \(date.formatted(date: .long, time: .omitted))"
+        case .passed(let date): "Your key expired on \(date.formatted(date: .long, time: .omitted))"
+        }
+    }
+
+    private func message(_ expiry: KeyExpiry) -> String {
+        switch expiry {
+        case .soon: "After that, people can't send you encrypted messages until you renew it."
+        case .passed: "People can't send you encrypted messages until you renew it. You can still read the ones you have."
+        }
+    }
+}
+
+extension View {
+    /// Renew…, from the row in My Key or the warning at its top.
+    func renewKeyAlert() -> some View { modifier(RenewKeyAlert()) }
+}
+
+private struct RenewKeyAlert: ViewModifier {
+    @Environment(AppModel.self) private var model
+
+    func body(content: Content) -> some View {
+        @Bindable var model = model
+        content.alert(
+            "Renew your key until \(model.renewalDate.formatted(date: .long, time: .omitted))?",
+            isPresented: $model.isConfirmingRenew
+        ) {
+            Button("Cancel", role: .cancel) {}
+            Button("Renew") { model.editOwnKey(.renew(expiresAt: model.renewalDate)) }
+        } message: {
+            Text(
+                "\(model.ownKeySigner) signs the new date with your private key, \(model.whatUnlocksIt). Your fingerprint stays the same, so people who verified you stay verified. People see the new date once they get your updated key.\(model.publishNote)"
+            )
+        }
     }
 }
 

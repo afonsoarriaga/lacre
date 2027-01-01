@@ -8,6 +8,9 @@
 	<!-- The app group shared by the app and its Mail extension (MailLink, D27). -->
 	<key>LacreAppGroup</key>
 	<string>$(TeamIdentifierPrefix)io.github.afonsoarriaga.Lacre</string>
+	<!-- Lacre looks for a newer version at lacre.cc (D28). scripts/appstore.sh turns it off. -->
+	<key>LacreChecksForUpdates</key>
+	<true/>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>

@@ -533,7 +533,27 @@
                 await shot("12c-my-key-pin-locked")
             }
             model.monitor.debugShow(ready)
+            // A newer Lacre is out (UX §1), and your key is about to expire (UX §6).
+            model.newerVersion = "2.10"
+            await shot("13-newer-version")
+            model.newerVersion = nil
+            let tmp = URL(filePath: NSTemporaryDirectory()).appending(path: "snapshot-expiring")
+            guard let expiring = makeSample(in: tmp, contacts: [], expires: .now + 40 * 86_400)?.model else { return }
+            for label in ["13b-expiring", "13c-expiring-unplugged"] {
+                expiring.section = .yubiKey
+                if label.hasSuffix("unplugged") { expiring.monitor.debugShow([]) }
+                let window = NSWindow(
+                    contentRect: NSRect(x: 200, y: 200, width: 1000, height: 640), styleMask: [.titled],
+                    backing: .buffered, defer: false)
+                window.contentView = NSHostingView(rootView: MainView().environment(expiring))
+                window.makeKeyAndOrderFront(nil)
+                await pause()
+                snapshot(of: window, to: dir.appending(path: "\(label)-\(name).png"))
+                window.orderOut(nil)
+            }
         }
+
+        private static func pause() async { try? await Task.sleep(for: .milliseconds(1200)) }
 
         /// `LACRE_SAMPLE_DATA=1` (debug builds): the app runs on made-up people and keys in a
         /// temporary folder instead of your own, with a made-up YubiKey. Combine with the
@@ -554,7 +574,7 @@
                 ("Joana Reis <joana@example.org>", true), ("Rui Almeida <rui@example.org>", false),
                 ("Sam Costa <sam@example.org>", true),
             ],
-            keysMade: Date? = nil
+            keysMade: Date? = nil, expires: Date = .now + 6e7
         ) -> (model: AppModel, yubiKey: YubiKeyInfo)? {
             func makeKey(_ userId: String) -> (MacKey, String)? {
                 var key = MacKey.generate()
@@ -567,7 +587,7 @@
                     guard let older = macKeyFromSecret(secret: secret) else { return nil }
                     key = older
                 }
-                guard let armored = try? key.makePublicKey(userId: userId, expiresAt: .now + 6e7) else { return nil }
+                guard let armored = try? key.makePublicKey(userId: userId, expiresAt: expires) else { return nil }
                 return (key, armored)
             }
             guard let (ana, anaArmored) = makeKey(you),

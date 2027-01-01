@@ -70,7 +70,8 @@ YubiKey. The SwiftUI app calls it through [UniFFI](https://github.com/mozilla/un
 cryptography is written here.
 
 Lacre only goes online to find and refresh keys (keys.openpgp.org and the contact's email
-provider) and to publish yours when you ask. Those services can see which keys you look up.
+provider), to publish yours when you ask, and, once a day, to see at lacre.cc whether there's a
+newer version. The key services can see which keys you look up; lacre.cc is told nothing.
 There's no analytics or tracking.
 
 More detail for developers is in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). Screens and wording

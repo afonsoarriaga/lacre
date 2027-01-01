@@ -425,20 +425,28 @@ private struct AttachmentRow: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Image(nsImage: NSWorkspace.shared.icon(for: UTType(filenameExtension: (attachment.name as NSString).pathExtension) ?? .data))
-                .resizable()
-                .frame(width: 28, height: 28)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(attachment.name).lineLimit(1).truncationMode(.middle)
-                Text(Int64(attachment.data.count).formatted(.byteCount(style: .file)))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+            HStack(spacing: 10) {
+                Image(nsImage: NSWorkspace.shared.icon(for: type))
+                    .resizable()
+                    .frame(width: 28, height: 28)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(attachment.name).lineLimit(1).truncationMode(.middle)
+                    Text(Int64(attachment.data.count).formatted(.byteCount(style: .file)))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
             }
-            Spacer()
+            .contentShape(Rectangle())
+            .overlay { FileDragSource(name: attachment.name, type: type, data: attachment.data) }
             Button("Save…", action: save)
                 .accessibilityLabel("Save \(attachment.name)")
         }
+    }
+
+    private var type: UTType {
+        UTType(filenameExtension: (attachment.name as NSString).pathExtension) ?? .data
     }
 }
 

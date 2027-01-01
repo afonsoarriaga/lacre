@@ -591,6 +591,28 @@ mod tests {
         assert!(r.with_public_key(&added).is_ok());
     }
 
+    /// My Key says so once your key has expired: older messages still open, and Renew works.
+    #[test]
+    fn an_expired_key_still_decrypts_and_renews() {
+        let r = Recovery::generate();
+        let cert = own(&r);
+        let encrypted = message::encrypt(&cert, b"from before", None).unwrap();
+        let short = r.edit(&cert, &KeyEdit::Renew(keys::now() + 1)).unwrap();
+        std::thread::sleep(std::time::Duration::from_millis(2100));
+        let expires = keys::validity(&short).encryption_expires;
+        assert!(expires.is_some_and(|e| e < keys::now()), "expired");
+        assert!(message::encrypt(&short, b"too late", None).is_err());
+        assert!(r.decrypt(encrypted.as_bytes(), &short, &[]).is_ok());
+        let later = keys::now() + IN_TWO_YEARS;
+        let renewed = r.edit(&short, &KeyEdit::Renew(later)).unwrap();
+        assert_eq!(
+            keys::validity(&renewed).encryption_expires,
+            Some(later),
+            "renewed"
+        );
+        assert!(message::encrypt(&renewed, b"again", None).is_ok());
+    }
+
     #[test]
     fn never_prints_the_secret() {
         let r = Recovery::generate();

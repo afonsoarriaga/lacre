@@ -84,6 +84,10 @@ final class AppModel {
     var isChoosingFile = false
     var isChangingPin = false
     var isChangingAdminPin = false
+    /// Renew… (UX §6), from the warning at the top of My Key or from its row.
+    var isConfirmingRenew = false
+    /// A newer version of Lacre, if there's one (UX §1, D28).
+    var newerVersion: String?
     /// Unlock PIN… with the Admin PIN (D9).
     var isUnlockingPin = false
     /// The contact shown in Contacts.
@@ -343,6 +347,18 @@ final class AppModel {
         }
     }
 
+    /// Whether a newer Lacre is out (D28). Not in the App Store version, which scripts/appstore.sh
+    /// marks in its Info.plist.
+    func checkForUpdate() async {
+        #if DEBUG
+            if ProcessInfo.processInfo.environment.keys.contains(where: { $0.hasPrefix("LACRE_") }) { return }
+        #endif
+        guard Bundle.main.object(forInfoDictionaryKey: "LacreChecksForUpdates") as? Bool == true,
+            let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+        else { return }
+        newerVersion = await UpdateCheck.live.newerVersion(than: current, defaults: .standard)
+    }
+
     // MARK: Setup
 
     /// Leave the "You're ready" screen.
@@ -382,6 +398,7 @@ final class AppModel {
         inputFromOtherApp = false
         isChangingPin = false
         isChangingAdminPin = false
+        isConfirmingRenew = false
         isUnlockingPin = false
         erasingYubiKey = nil
         movingToYubiKey = nil
@@ -398,6 +415,8 @@ final class AppModel {
         section = .read
         setupFlow = makeSetupFlow()
         LacreContact.forget(defaults: .standard)
+        UpdateCheck.forget(defaults: .standard)
+        newerVersion = nil
         addLacreContactOnce()
     }
 
@@ -1084,6 +1103,23 @@ final class AppModel {
     /// New key renewed until two years from today (no choice to make; UX §6 "no knobs").
     var renewalDate: Date {
         Calendar.current.date(byAdding: .year, value: 2, to: Calendar.current.startOfDay(for: .now)) ?? .now
+    }
+
+    /// Your key expires soon, or has (UX §6).
+    var ownKeyExpiry: KeyExpiry? { KeyExpiry(expires: ownKey?.encryptionExpires) }
+
+    /// Why Lacre can't change your key now, if it can't.
+    var ownKeyEditProblem: String? {
+        if keyIsOnThisMac { return nil }
+        guard let yubiKey = readyYubiKey else { return "Plug in your \(deviceName.name) to update your OpenPGP certificate." }
+        guard yubiKey.pinAttemptsLeft > 0 else { return "Your \(yubiKey.deviceName.name)'s PIN is locked." }
+        guard let setup,
+            canRenewOnYubikey(ownKey: setup.publicKey, cardSigningFingerprint: yubiKey.signing.key?.fingerprint ?? "")
+        else { return "The private part of your main key isn't on this \(yubiKey.deviceName.name), so Lacre can't update your OpenPGP certificate with it." }
+        if yubiKey.signingPinEveryTime {
+            return "This \(yubiKey.deviceName.name) asks for the PIN before every signature, so Lacre can't update your OpenPGP certificate with it."
+        }
+        return nil
     }
 
     func checkOwnKeyOnline() async {
