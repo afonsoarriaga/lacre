@@ -1121,7 +1121,7 @@ dependencies = [
 
 [[package]]
 name = "lacre-core"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "anyhow",
  "bip39",
@@ -1145,7 +1145,7 @@ dependencies = [
 
 [[package]]
 name = "lacre-ffi"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "hex",
  "lacre-core",

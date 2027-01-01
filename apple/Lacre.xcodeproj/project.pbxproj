@@ -289,7 +289,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 22;
+				CURRENT_PROJECT_VERSION = 23;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -305,7 +305,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = "2.1";
+				MARKETING_VERSION = "2.2";
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.afonsoarriaga.Lacre;
 				PRODUCT_NAME = Lacre;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -325,7 +325,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 22;
+				CURRENT_PROJECT_VERSION = 23;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -341,7 +341,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = "2.1";
+				MARKETING_VERSION = "2.2";
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.afonsoarriaga.Lacre;
 				PRODUCT_NAME = Lacre;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -359,7 +359,7 @@
 				CODE_SIGN_ENTITLEMENTS = "LacreMail$(LACRE_ENTITLEMENTS).entitlements";
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 22;
+				CURRENT_PROJECT_VERSION = 23;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -373,7 +373,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = "2.1";
+				MARKETING_VERSION = "2.2";
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.afonsoarriaga.Lacre.Mail;
 				PRODUCT_NAME = LacreMail;
 				SKIP_INSTALL = YES;
@@ -390,7 +390,7 @@
 				CODE_SIGN_ENTITLEMENTS = "LacreMail$(LACRE_ENTITLEMENTS).entitlements";
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 22;
+				CURRENT_PROJECT_VERSION = 23;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -404,7 +404,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = "2.1";
+				MARKETING_VERSION = "2.2";
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.afonsoarriaga.Lacre.Mail;
 				PRODUCT_NAME = LacreMail;
 				SKIP_INSTALL = YES;
