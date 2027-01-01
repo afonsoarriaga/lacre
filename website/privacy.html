@@ -54,11 +54,12 @@
 
 <p><strong>Your data stays on your Mac.</strong> Your keys, contacts and settings are kept in Lacre’s own storage on your Mac, shared only with its Mail extension. Your private key stays on your YubiKey, or is locked by your Mac’s Secure Enclave. Emails decrypted in Mail are kept in memory only and never written to disk.</p>
 
-<p><strong>When Lacre goes online.</strong> Only to find or update keys:</p>
+<p><strong>When Lacre goes online.</strong> Only to find or update keys, and to see whether there’s a newer Lacre:</p>
 <ul>
   <li><strong>keys.openpgp.org:</strong> when you look up someone’s key, publish yours, or when a contact’s key is about to expire. It receives the email address or fingerprint looked up; when you publish, your public key, and keys.openpgp.org then emails you to confirm. See <a href="https://keys.openpgp.org/about/privacy/">its privacy policy</a>.</li>
   <li><strong>The email address’s own domain (WKD):</strong> for example example.org, asked for the key of someone at that domain. It receives a scrambled form of the part before the @.</li>
   <li><strong>The address on your YubiKey</strong>, if it has one: when you set Lacre up, your public key is fetched from it.</li>
+  <li><strong>lacre.cc:</strong> at most once a day, Lacre reads the latest version number from this website. It sends nothing about you, your Mac or your copy of Lacre. The App Store version doesn’t do this.</li>
 </ul>
 <p>These services see your IP address, as any website does. Nothing else leaves your Mac.</p>
 
@@ -68,7 +69,7 @@
 
 <p>Questions: <a href="mailto:support@lacre.cc">support@lacre.cc</a></p>
 
-<p class="updated">Last updated 18 December 2026.</p>
+<p class="updated">Last updated 1 January 2027.</p>
 </main>
 
 <footer class="wrap">
